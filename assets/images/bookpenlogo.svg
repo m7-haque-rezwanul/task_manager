@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monochrome Book & Pencil Logo (uses currentColor) -->
+  <g stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Book cover -->
+    <rect x="80" y="96" width="256" height="320" rx="24"/>
+    <!-- Book pages hint -->
+    <path d="M112 128h192M112 176h192M112 224h144"/>
+    <!-- Bookmark -->
+    <path d="M288 96v120l-28-16-28 16V96"/>
+    <!-- Pencil (pen) -->
+    <g transform="rotate(-25 392 232)">
+      <!-- body -->
+      <rect x="344" y="112" width="48" height="224" rx="16"/>
+      <!-- tip -->
+      <path d="M368 88l24 24h-48l24-24z" fill="currentColor" stroke="currentColor"/>
+      <!-- eraser band -->
+      <path d="M344 304h48"/>
+    </g>
+  </g>
+</svg>
