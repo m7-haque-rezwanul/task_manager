@@ -17,100 +17,118 @@ class AddNewTaskScreen extends StatefulWidget {
 }
 
 class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
-  final TextEditingController _titleTEController= TextEditingController();
-  final TextEditingController _descriptionTEController= TextEditingController();
-  final GlobalKey<FormState> _formKey=GlobalKey<FormState>();
-  bool _addNewTaskInProgress=false;
+  final TextEditingController _titleTEController = TextEditingController();
+  final TextEditingController _descriptionTEController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool _addNewTaskInProgress = false;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: TMAppBar(),
-      body: ScreenBackground(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Form(
-              key: _formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 32,),
-                  Text("Add New Task",style: Theme.of(context).textTheme.titleLarge ,),
-                  const SizedBox(height: 16,),
-                  TextFormField(
-                    controller: _titleTEController,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      hintText: "Title"
-                    ),
-                    validator: (String? value){
-                      if(value?.trim().isEmpty ?? true){
-                        return "Enter your title";
-                      }
-                      return null;
-                    },
+    // Reuse the global provider instance that you registered in TaskManagerApp
+    final globalProvider = context.read<NewTaskListProvider>();
+
+    return ChangeNotifierProvider<NewTaskListProvider>.value(
+      value: globalProvider,
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar: TMAppBar(),
+          body: ScreenBackground(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Form(
+                  key: _formKey,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 32),
+                      Text(
+                        "Add New Task",
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: _titleTEController,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(hintText: "Title"),
+                        validator: (String? value) {
+                          if (value?.trim().isEmpty ?? true) {
+                            return "Enter your title";
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        controller: _descriptionTEController,
+                        maxLines: 6,
+                        decoration: const InputDecoration(hintText: "Description"),
+                        validator: (String? value) {
+                          if (value?.trim().isEmpty ?? true) {
+                            return "Enter your description";
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      // We keep the same progress handling like your login pattern
+                      Visibility(
+                        visible: !_addNewTaskInProgress,
+                        replacement: const CenterProgressIndicator(),
+                        child: FilledButton(
+                          onPressed: _onTapAddButton,
+                          child: const Text("Add"),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8,),
-                  TextFormField(
-                    controller: _descriptionTEController,
-                    maxLines: 6,
-                    decoration: InputDecoration(
-                        hintText: "Description"
-                    ),
-                    validator: (String? value){
-                      if(value?.trim().isEmpty ?? true){
-                        return "Enter your description";
-                      }
-                      return null;
-                    },
-                  ),
-                  Visibility(
-                      visible: _addNewTaskInProgress==false,
-                      replacement: CenterProgressIndicator(),
-                      child: FilledButton(onPressed: _onTapAddButton, child: Text("Add"),),),
-                ],
+                ),
               ),
             ),
           ),
         ),
       ),
-
-
-
     );
   }
-  void _onTapAddButton(){
-    if(_formKey.currentState!.validate()){
+
+  void _onTapAddButton() {
+    if (_formKey.currentState!.validate()) {
       _addNewTask();
     }
   }
 
-  Future<void> _addNewTask() async{
-    _addNewTaskInProgress=true;
+  Future<void> _addNewTask() async {
+    _addNewTaskInProgress = true;
     setState(() {});
-    Map<String,dynamic> requestBody={
 
-        "title":_titleTEController.text.trim(),
-        "description": _descriptionTEController.text.trim(),
-        "status":"New"
-
+    final Map<String, dynamic> requestBody = {
+      "title": _titleTEController.text.trim(),
+      "description": _descriptionTEController.text.trim(),
+      "status": "New",
     };
-    final ApiResponse response=await ApiCaller.postRequest(url: Urls.createTaskUrl,body: requestBody);
-    _addNewTaskInProgress=false;
+
+    final ApiResponse response =
+    await ApiCaller.postRequest(url: Urls.createTaskUrl, body: requestBody);
+
+    _addNewTaskInProgress = false;
     setState(() {});
-    if(response.isSuccess){
+
+    if (response.isSuccess) {
+      // Use the same provider instance we wrapped with ChangeNotifierProvider.value
       context.read<NewTaskListProvider>().getNewTasks();
       _clearTextFields();
-     showSnackBarMessage(context, "new task added");
-    }else{
+      showSnackBarMessage(context, "New task added");
+    } else {
       showSnackBarMessage(context, response.errorMessage!);
     }
   }
-  void _clearTextFields(){
+
+  void _clearTextFields() {
     _titleTEController.clear();
     _descriptionTEController.clear();
   }
+
   @override
   void dispose() {
     _titleTEController.dispose();
