@@ -54,7 +54,6 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(
@@ -129,8 +128,7 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
   void _onTapAddNewTaskButton() async {
     final added = await Navigator.pushNamed(context, AddNewTaskScreen.name);
     if (added == true) {
-      _getAllTaskStatusCount(); // refresh counters
-      // list refresh is already handled when Add screen calls provider.getNewTasks()
+      _getAllTaskStatusCount();
     }
   }
 }

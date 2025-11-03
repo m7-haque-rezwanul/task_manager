@@ -29,7 +29,6 @@ class _MainNavBarHolderScreenState extends State<MainNavBarHolderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(

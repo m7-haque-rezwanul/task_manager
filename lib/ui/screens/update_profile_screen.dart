@@ -47,7 +47,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(
@@ -183,7 +182,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             ? UserModel.fromJson(data.first)
             : UserModel.fromJson(data as Map<String, dynamic>);
         AuthController.userModel = updatedUser;
-        setState(() {}); // refresh UI with new info/photo
+        setState(() {});
       }
 
       _passwordTEController.clear();

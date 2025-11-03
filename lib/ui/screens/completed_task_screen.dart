@@ -50,7 +50,7 @@ class _CompletedTaskScreenState extends State<CompletedTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance registered in TaskManagerApp
+
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(
@@ -68,10 +68,9 @@ class _CompletedTaskScreenState extends State<CompletedTaskScreen> {
                   return TaskCard(
                     taskModel: _completedTaskList[index],
                     refreshParent: () async {
-                      // Refresh this screen
+
                       await _getAllCompletedTasks();
-                      // (Optional) also refresh "New" tab list to keep counts in sync
-                      // context.read<NewTaskListProvider>().getNewTasks();
+
                     },
                   );
                 },

@@ -24,7 +24,6 @@ class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance that you registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(

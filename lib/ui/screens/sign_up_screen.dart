@@ -29,7 +29,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the global provider instance registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(
@@ -181,7 +180,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       url: Urls.registrationUrl,
       body: requestBody,
     );
-    _signUpInProgress == false; // keeping your original pattern
+    _signUpInProgress == false;
     setState(() {});
     if (response.isSuccess) {
       _clearTextFields();

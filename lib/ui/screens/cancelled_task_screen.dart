@@ -48,7 +48,6 @@ class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reuse the app-wide provider instance you registered in TaskManagerApp
     final globalProvider = context.read<NewTaskListProvider>();
 
     return ChangeNotifierProvider<NewTaskListProvider>.value(
@@ -68,8 +67,7 @@ class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
                     refreshParent: () async {
                       // Refresh this screen
                       await _getAllCancelledTasks();
-                      // (Optional) also refresh "New" tab list so counts stay in sync
-                      // context.read<NewTaskListProvider>().getNewTasks();
+
                     },
                   );
                 },
